@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1730">
+  <title>AI Digital Command Center</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">AI</div><div><strong>Digital Command Center</strong><small>Multi-agent workspace</small></div></div>
+      <div class="top-actions"><span class="status-dot"></span><span id="system-status">Local MVP ready</span><button id="install-btn" class="ghost hidden">Install</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">YOUR PERSONAL AI OPERATIONS HUB</p><h1>One command.<br><span>Multiple agents.</span></h1><p class="muted">Hindi + Hinglish voice commands • Approval before publishing • Free-first setup</p></div>
+        <div class="hero-icon">✦</div>
+      </section>
+      <section class="command-card panel">
+        <div class="section-heading"><div><p class="eyebrow">COMMAND CENTER</p><h2>What should I do?</h2></div><span class="pill">VOICE + TEXT</span></div>
+        <div class="command-row"><textarea id="command-input" rows="2" placeholder="Example: YouTube ke liye AI aur technology par 1 minute ki Hindi script banao..."></textarea><button id="mic-btn" class="mic" aria-label="Start voice input">🎙</button></div>
+        <div class="command-actions"><button id="run-command" class="primary">Run command <span>→</span></button><button id="speak-help" class="ghost">Read status aloud</button></div>
+        <p id="voice-note" class="tiny muted">Voice input works in supported browsers. Allow microphone access when prompted.</p>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat panel"><span>Active agents</span><strong id="active-count">0</strong><small>Ready in this MVP</small></article>
+        <article class="stat panel"><span>Tasks created</span><strong id="task-count">0</strong><small>Saved on this device</small></article>
+        <article class="stat panel"><span>Awaiting approval</span><strong id="approval-count">0</strong><small>Nothing publishes automatically</small></article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">SPECIALISTS</p><h2>Agent workspace</h2></div><span class="tiny muted">MVP routing</span></div>
+          <div id="agent-list" class="agent-list"></div>
+        </section>
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">TASK PIPELINE</p><h2>Recent tasks</h2></div><button id="clear-tasks" class="text-btn">Clear</button></div>
+          <div id="task-list" class="task-list"><div class="empty">No tasks yet. Give your first command above.</div></div>
+        </section>
+      </section>
+
+      <section class="panel approvals">
+        <div class="section-heading"><div><p class="eyebrow">SAFE PUBLISHING</p><h2>Approval center</h2></div><span class="pill gold">YOU ARE IN CONTROL</span></div>
+        <p class="muted">The MVP can prepare content and queue drafts. Publishing connectors are not connected yet. Approval here records your decision; it does not publish to social platforms.</p>
+        <div id="approval-list" class="approval-list"><div class="empty">No content awaiting approval.</div></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">INTEGRATION STATUS</p><h2>Platforms</h2></div><span class="tiny muted">Not connected until authorized</span></div>
+        <div class="platform-grid" id="platform-grid"></div>
+      </section>
+
+      <footer><span>AI Digital Command Center · MVP v0.1</span><span>Local-first · No API keys stored in this page</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
