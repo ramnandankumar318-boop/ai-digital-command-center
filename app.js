@@ -205,3 +205,31 @@ $("approval-list").addEventListener("click",e=>{
 });
 
 render();
+// AI Backend Settings
+const workerInput = document.getElementById("worker-url");
+const tokenInput = document.getElementById("app-token");
+const saveSettingsBtn = document.getElementById("save-settings");
+const settingsStatus = document.getElementById("settings-status");
+
+if (workerInput && tokenInput && saveSettingsBtn) {
+  saveSettingsBtn.addEventListener("click", () => {
+    const worker = workerInput.value.trim().replace(/\/+$/, "");
+    const token = tokenInput.value.trim();
+
+    if (!worker || !token) {
+      settingsStatus.textContent = "Please enter Worker URL and Access Token.";
+      return;
+    }
+
+    if (!worker.startsWith("https://")) {
+      settingsStatus.textContent = "Worker URL must start with https://";
+      return;
+    }
+
+    sessionStorage.setItem("adc_worker", worker);
+    sessionStorage.setItem("adc_token", token);
+
+    settingsStatus.textContent = "Settings saved for this browser session.";
+    tokenInput.value = "";
+  });
+}
