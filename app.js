@@ -95,8 +95,8 @@ function speak(message){
 async function runAI(message){
   const output=$("task-list");
   const status=$("system-status");
-  const worker=localStorage.getItem("adc_worker");
-  const token=localStorage.getItem("adc_token");
+   const worker=sessionStorage.getItem("adc_worker");
+const token=sessionStorage.getItem("adc_token");
 
   if(!worker || !token){
     toast("पहले Backend connection सेट करें।");
