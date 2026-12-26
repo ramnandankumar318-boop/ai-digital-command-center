@@ -54,6 +54,30 @@
         <div class="platform-grid" id="platform-grid"></div>
       </section>
 
+<section class="panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">BACKEND CONNECTION</p>
+      <h2>AI Settings</h2>
+    </div>
+    <span class="pill">SECURE SETUP</span>
+  </div>
+
+  <label for="worker-url">Cloudflare Worker URL</label>
+  <input id="worker-url" type="url" placeholder="https://your-worker.workers.dev">
+
+  <label for="app-token">App Access Token</label>
+  <input id="app-token" type="password" placeholder="Enter your access token">
+
+  <button id="save-settings" class="primary" type="button">
+    Save Settings
+  </button>
+
+  <p id="settings-status" class="tiny muted">
+    Backend not connected yet.
+  </p>
+</section>
+
       <footer><span>AI Digital Command Center · MVP v0.1</span><span>Local-first · No API keys stored in this page</span></footer>
     </main>
   </div>
