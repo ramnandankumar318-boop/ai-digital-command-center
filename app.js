@@ -34,6 +34,7 @@ function esc(s){
 
 function toast(message){
   const el=$("toast");
+  if(!el)return;
   el.textContent=message;
   el.classList.add("show");
   setTimeout(()=>el.classList.remove("show"),2500);
@@ -85,7 +86,7 @@ function render(){
 }
 
 function speak(message){
-  if(!("speechSynthesis" in window)) return;
+  if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(message);
   u.lang="hi-IN";
@@ -93,21 +94,20 @@ function speak(message){
 }
 
 async function runAI(message){
-  const output=$("task-list");
   const status=$("system-status");
-   const worker=sessionStorage.getItem("adc_worker");
-const token=sessionStorage.getItem("adc_token");
+  const worker=sessionStorage.getItem("adc_worker");
+  const token=sessionStorage.getItem("adc_token");
 
-  if(!worker || !token){
+  if(!worker||!token){
     toast("पहले Backend connection सेट करें।");
     status.textContent="Backend not connected";
     return;
   }
 
-  status.textContent="Gemini AI is thinking...";
+  status.textContent="Cloudflare AI is thinking...";
 
   try{
-    const response=await fetch(worker.replace(/\/+$/,"")+"/api/chat",{
+    const response=await fetch(worker+"/api/chat",{
       method:"POST",
       headers:{
         "Content-Type":"application/json",
@@ -116,14 +116,26 @@ const token=sessionStorage.getItem("adc_token");
       body:JSON.stringify({message})
     });
 
-    const data=await response.json();
-    if(!response.ok) throw new Error(data.error || "AI request failed");
+    const raw=await response.text();
+    let data;
 
-    const reply=data.reply || "AI response received.";
+    try{
+      data=JSON.parse(raw);
+    }catch{
+      throw new Error("Worker ने valid JSON response नहीं दिया। HTTP "+response.status);
+    }
+
+    if(!response.ok){
+      throw new Error(data.error||"HTTP "+response.status);
+    }
+
+    const reply=data.reply||data.text;
+
+    if(!reply)throw new Error("AI का जवाब खाली है।");
 
     tasks.push({
       id:crypto.randomUUID(),
-      title:"Gemini AI Response",
+      title:"Cloudflare AI Response",
       summary:reply,
       agent:"Main Orchestrator",
       status:"Completed",
@@ -131,9 +143,10 @@ const token=sessionStorage.getItem("adc_token");
     });
 
     save();
-    status.textContent="Gemini AI connected";
+    status.textContent="Cloudflare AI connected";
     toast("AI response received.");
     speak(reply);
+
   }catch(error){
     status.textContent="Connection error";
     toast(error.message);
@@ -204,32 +217,31 @@ $("approval-list").addEventListener("click",e=>{
   }
 });
 
-render();
-// AI Backend Settings
-const workerInput = document.getElementById("worker-url");
-const tokenInput = document.getElementById("app-token");
-const saveSettingsBtn = document.getElementById("save-settings");
-const settingsStatus = document.getElementById("settings-status");
+const workerInput=$("worker-url");
+const tokenInput=$("app-token");
+const saveSettingsBtn=$("save-settings");
+const settingsStatus=$("settings-status");
 
-if (workerInput && tokenInput && saveSettingsBtn) {
-  saveSettingsBtn.addEventListener("click", () => {
-    const worker = workerInput.value.trim().replace(/\/+$/, "");
-    const token = tokenInput.value.trim();
+if(workerInput&&tokenInput&&saveSettingsBtn){
+  saveSettingsBtn.addEventListener("click",()=>{
+    const worker=workerInput.value.trim().replace(/\/+$/,"");
+    const token=tokenInput.value.trim();
 
-    if (!worker || !token) {
-      settingsStatus.textContent = "Please enter Worker URL and Access Token.";
+    if(!worker||!token){
+      settingsStatus.textContent="Please enter Worker URL and Access Token.";
       return;
     }
 
-    if (!worker.startsWith("https://")) {
-      settingsStatus.textContent = "Worker URL must start with https://";
+    if(!worker.startsWith("https://")){
+      settingsStatus.textContent="Worker URL must start with https://";
       return;
     }
 
-    sessionStorage.setItem("adc_worker", worker);
-    sessionStorage.setItem("adc_token", token);
-
-    settingsStatus.textContent = "Settings saved for this browser session.";
-    tokenInput.value = "";
+    sessionStorage.setItem("adc_worker",worker);
+    sessionStorage.setItem("adc_token",token);
+    settingsStatus.textContent="Settings saved for this browser session.";
+    tokenInput.value="";
   });
 }
+
+render();
